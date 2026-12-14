@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  :root { --bg:#07090c; --mint:#3dffb4; --border:#1a212b; --fg:#e7ecf3; }
+  body { margin:0; background:#111; font-family: ui-monospace,"JetBrains Mono",Menlo,monospace; }
+  #avatar { width:400px; height:400px; background:var(--bg); position:relative; overflow:hidden;
+    background-image:
+      linear-gradient(to right, rgba(61,255,180,0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(61,255,180,0.07) 1px, transparent 1px);
+    background-size:40px 40px; }
+  #avatar .ring { position:absolute; inset:36px; border:2px solid rgba(61,255,180,0.35); border-radius:36px; }
+  #avatar .tick { position:absolute; }
+  #avatar .cmark { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%);
+    font-size:200px; font-weight:900; color:var(--mint); letter-spacing:-8px;
+    text-shadow:0 0 60px rgba(61,255,180,0.55); }
+  #avatar .cursor { position:absolute; left:262px; top:214px; width:26px; height:52px;
+    background:var(--mint); box-shadow:0 0 24px rgba(61,255,180,0.9); animation:bl 1.2s steps(1) infinite; }
+  @keyframes bl { 50% { opacity:0; } }
+  #avatar .check { position:absolute; right:52px; bottom:52px; width:58px; height:58px;
+    background:var(--mint); border-radius:14px; display:flex; align-items:center; justify-content:center;
+    color:#04120c; font-size:34px; font-weight:900; box-shadow:0 0 30px rgba(61,255,180,0.5); }
+  #banner { width:1500px; height:500px; background:var(--bg); position:relative; overflow:hidden;
+    background-image:
+      linear-gradient(to right, rgba(61,255,180,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(61,255,180,0.06) 1px, transparent 1px);
+    background-size:50px 50px; }
+  #banner .fade { position:absolute; inset:0;
+    background:radial-gradient(ellipse at 22% 60%, rgba(61,255,180,0.16), transparent 55%); }
+  #banner .mark { position:absolute; left:70px; top:110px; width:280px; height:280px;
+    border:3px solid rgba(61,255,180,0.45); border-radius:40px; }
+  #banner .cmark { position:absolute; left:150px; top:150px; font-size:190px; font-weight:900;
+    color:var(--mint); text-shadow:0 0 60px rgba(61,255,180,0.55); }
+  #banner .bcursor { position:absolute; left:318px; top:296px; width:24px; height:46px;
+    background:var(--mint); box-shadow:0 0 20px rgba(61,255,180,0.9); }
+  #banner .word { position:absolute; left:420px; top:168px; font-size:120px; font-weight:900;
+    color:var(--fg); letter-spacing:14px; }
+  #banner .tag { position:absolute; left:428px; top:330px; font-size:34px; color:#8b95a5; letter-spacing:2px; }
+  #banner .tag b { color:var(--mint); font-weight:700; }
+  #banner .badge { position:absolute; right:56px; bottom:52px; font-size:24px; color:#8b95a5;
+    border:1px solid var(--border); border-radius:999px; padding:10px 26px; letter-spacing:4px; }
+  #banner .badge i { font-style:normal; color:var(--mint); }
+</style></head>
+<body>
+  <div id="avatar">
+    <div class="ring"></div>
+    <div class="cmark">C</div>
+    <div class="cursor"></div>
+    <div class="check">✓</div>
+  </div>
+  <div id="banner">
+    <div class="fade"></div>
+    <div class="mark"></div>
+    <div class="cmark">C</div>
+    <div class="bcursor"></div>
+    <div class="word">CREDIQ</div>
+    <div class="tag"><b>PROOF OVER HYPE</b> — every prediction has a track record.</div>
+    <div class="badge">CREDIQ<i>.TECH</i> · SOLANA</div>
+  </div>
+</body></html>

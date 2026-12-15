@@ -5,7 +5,9 @@ import * as path from "path";
 // real database without touching callers. On serverless (Vercel) the file
 // system is ephemeral — deploy with VERCEL_STORE=1 notice or upgrade to
 // Postgres; the store interface stays identical.
-const DIR = process.env.STORE_DIR || path.join(process.cwd(), "data");
+const DIR =
+  process.env.STORE_DIR ||
+  (process.env.VERCEL ? "/tmp/crediq-data" : path.join(process.cwd(), "data"));
 
 type DB = { predictions: unknown[]; users: Record<string, unknown> };
 

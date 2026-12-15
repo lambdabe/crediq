@@ -30,6 +30,12 @@ export default function Home() {
       <nav className="max-w-5xl mx-auto px-5 py-5 flex items-center justify-between">
         <span className="mono font-bold tracking-widest text-[var(--accent)]">CREDIQ</span>
         <div className="flex items-center gap-5 text-sm">
+          <Link href="/predictions" className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
+            Predictions
+          </Link>
+          <Link href="/leaderboard" className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
+            Leaderboard
+          </Link>
           <Link href="/track" className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
             Track Record
           </Link>

@@ -18,7 +18,7 @@ export async function POST(
   const p = list[idx];
 
   if (body.signature) {
-    if (!body.wallet || body.wallet.toLowerCase() !== p.wallet.toLowerCase())
+    if (!body.wallet || body.wallet !== p.wallet)
       return NextResponse.json({ error: "wallet mismatch" }, { status: 403 });
     const nacl = (await import("tweetnacl")).default;
     const bs58 = (await import("bs58")).default;

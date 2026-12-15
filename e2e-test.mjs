@@ -23,7 +23,9 @@ const r2 = await fetch(B + '/api/predictions', { method: 'POST', headers: {'cont
 console.log('reject invalid:', r2.status, (await r2.json()).error);
 
 // 2. settle — real CoinGecko history
-const r3 = await fetch(B + `/api/predictions/${p1.id}/settle`, { method: 'POST' });
+const naclM = await import('tweetnacl'); const bs58M = await import('bs58');
+const settleSig = bs58M.default.encode(naclM.default.sign.detached(new TextEncoder().encode(`crediq:settle:${p1.id}`), kp.secretKey));
+const r3 = await fetch(B + `/api/predictions/${p1.id}/settle`, { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({ wallet, signature: settleSig }) });
 const j3 = await r3.json();
 console.log('settle:', r3.status, j3.data?.status ?? JSON.stringify(j3), 'settledPrice', j3.data?.settledPrice, 'evidence pts', j3.data?.evidence?.prices?.length);
 

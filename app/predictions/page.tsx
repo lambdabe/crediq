@@ -115,7 +115,7 @@ export default function PredictionsPage() {
 
   async function signAndAnchor(p: Pred) {
     if (!wallet) return setMsg("Connect your wallet first.");
-    if (wallet.toLowerCase() !== p.wallet.toLowerCase())
+    if (wallet !== p.wallet)
       return setMsg("Only the creator wallet can sign this prediction.");
     setBusy(true);
     try {
@@ -150,7 +150,17 @@ export default function PredictionsPage() {
   async function settle(p: Pred) {
     setBusy(true);
     try {
-      const res = await fetch(`/api/predictions/${p.id}/settle`, { method: "POST" });
+      const { signSettle } = await import("@/lib/wallet");
+      const signature = await signSettle(p.id);
+      if (!signature) {
+        setMsg("Wallet signature required to verify.");
+        return;
+      }
+      const res = await fetch(`/api/predictions/${p.id}/settle`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ wallet, signature }),
+      });
       const j = await res.json();
       if (!res.ok) setMsg(`Verification failed: ${j.error}`);
       else setMsg(`${p.id}: ${j.data.status}`);
@@ -248,7 +258,7 @@ export default function PredictionsPage() {
             <div className="flex items-center gap-2 shrink-0">
               <span className={`badge mono ${badgeCls[p.status] ?? ""}`}>{p.status}</span>
               <Link href={`/r/${p.id}`} className="mono text-xs text-[var(--accent2)]">receipt</Link>
-              {wallet && wallet.toLowerCase() === p.wallet.toLowerCase() && !p.signature && p.status === "ACTIVE" && (
+              {wallet && wallet === p.wallet && !p.signature && p.status === "ACTIVE" && (
                 <button onClick={() => signAndAnchor(p)} disabled={busy} className="mono text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--accent)]">SIGN+ANCHOR</button>
               )}
               {p.status === "ACTIVE" && new Date(p.expiresAt).getTime() < Date.now() && (

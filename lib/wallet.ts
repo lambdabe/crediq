@@ -36,6 +36,14 @@ export async function signPredictionHash(id: string, hash: string): Promise<stri
   return bs58.encode(sig);
 }
 
+/** Owner signature authorizing settlement of a prediction. */
+export async function signSettle(id: string): Promise<string | null> {
+  const sig = await signMessage(`crediq:settle:${id}`);
+  if (!sig) return null;
+  const bs58 = (await import("bs58")).default;
+  return bs58.encode(sig);
+}
+
 /**
  * Anchor a prediction hash on Solana DEVNET via the Memo program.
  * Builds the tx, asks the wallet for explicit user approval, sends it.

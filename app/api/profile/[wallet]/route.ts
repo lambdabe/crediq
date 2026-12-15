@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbGet } from "@/lib/store";
 import { crediqScore, type Prediction } from "@/lib/prediction";
+import { validWallet } from "@/lib/validation";
 
 // GET /api/profile/[wallet] — public trader profile
 export async function GET(
@@ -8,9 +9,11 @@ export async function GET(
   { params }: { params: Promise<{ wallet: string }> }
 ) {
   const { wallet } = await params;
+  if (!validWallet(wallet))
+    return NextResponse.json({ error: "invalid wallet" }, { status: 400 });
   const db = await dbGet();
   const preds = (db.predictions as Prediction[])
-    .filter((p) => p.wallet.toLowerCase() === wallet.toLowerCase())
+    .filter((p) => p.wallet === wallet)
     .sort((a, b) => b.publishedAt - a.publishedAt);
 
   const completed = preds.filter((p) => p.status === "HIT" || p.status === "MISSED");
@@ -22,7 +25,7 @@ export async function GET(
     })),
   });
 
-  const user = (db.users as Record<string, Record<string, unknown>>)[wallet.toLowerCase()];
+  const user = (db.users as Record<string, Record<string, unknown>>)[wallet];
   return NextResponse.json({
     data: {
       wallet,

@@ -20,7 +20,7 @@ export async function GET(req: Request) {
   const byWallet = new Map<string, Prediction[]>();
   for (const p of preds) {
     if (p.settledAt && p.settledAt < cutoff) continue;
-    const w = p.wallet.toLowerCase();
+    const w = p.wallet;
     if (!byWallet.has(w)) byWallet.set(w, []);
     byWallet.get(w)!.push(p);
   }

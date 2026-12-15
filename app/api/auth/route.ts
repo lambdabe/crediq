@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const nonce = randomBytes(16).toString("hex");
   const at = Date.now();
   const message = `CREDIQ ownership proof\nwallet:${wallet}\nnonce:${nonce}\nissued:${new Date(at).toISOString()}`;
-  nonces.set(wallet.toLowerCase(), { nonce, at, message });
+  nonces.set(wallet, { nonce, at, message });
   return NextResponse.json({ nonce, message });
 }
 
@@ -27,8 +27,8 @@ export async function PUT(req: Request) {
   if (!wallet || !signature || !nonce)
     return NextResponse.json({ error: "missing fields" }, { status: 400 });
 
-  const rec = nonces.get(wallet.toLowerCase());
-  nonces.delete(wallet.toLowerCase()); // single use
+  const rec = nonces.get(wallet);
+  nonces.delete(wallet); // single use
   if (!rec || rec.nonce !== nonce)
     return NextResponse.json({ error: "nonce unknown or already used" }, { status: 401 });
   if (Date.now() - rec.at > 300_000)
@@ -49,7 +49,7 @@ export async function PUT(req: Request) {
   if (!ok) return NextResponse.json({ error: "signature invalid" }, { status: 401 });
 
   const db = await dbGet();
-  const w = wallet.toLowerCase();
+  const w = wallet;
   if (!db.users[w]) db.users[w] = { wallet, verified: true, username: null };
   (db.users[w] as Record<string, unknown>).verified = true;
   await dbSave();

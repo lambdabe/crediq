@@ -39,7 +39,7 @@ export type Prediction = PredictionInput & {
 export function canonical(p: PredictionInput): string {
   const j = (v: unknown) => JSON.stringify(v);
   return [
-    p.wallet.toLowerCase(),
+    p.wallet,
     p.assetId,
     p.assetSymbol,
     p.direction,
@@ -108,9 +108,11 @@ export function settle(
   let settledPrice: number | undefined;
 
   if (p.condition === "EVER_TOUCHES") {
-    const hit = relevant.some((x) =>
+    const hitPoint = relevant.find((x) =>
       p.direction === "UP" ? x.price >= p.targetPrice : x.price <= p.targetPrice
     );
+    const hit = !!hitPoint;
+    if (hit) settledPrice = hitPoint!.price;
     status = hit ? "HIT" : Date.now() >= p.expiresAt ? "MISSED" : "ACTIVE";
     rule = "EVER_TOUCHES: any verified price point reaching target within window";
   } else {

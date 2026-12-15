@@ -7,6 +7,7 @@ import {
   validateInput,
   type Prediction,
 } from "@/lib/prediction";
+import { validWallet, validAssetId, validAssetSymbol } from "@/lib/validation";
 
 // GET /api/predictions?wallet=...&status=... — public read
 export async function GET(req: Request) {
@@ -15,7 +16,7 @@ export async function GET(req: Request) {
   const status = searchParams.get("status");
   const db = await dbGet();
   let list = db.predictions as Prediction[];
-  if (wallet) list = list.filter((p) => p.wallet.toLowerCase() === wallet.toLowerCase());
+  if (wallet) list = list.filter((p) => p.wallet === wallet); // case-sensitive: base58
   if (status) list = list.filter((p) => p.status === status);
   return NextResponse.json({ data: list.sort((a, b) => b.publishedAt - a.publishedAt) });
 }
@@ -29,6 +30,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid json" }, { status: 400 });
   }
   const b = body as Record<string, unknown>;
+  // Hard validation before anything touches CoinGecko or the store.
+  if (!validWallet(b.wallet))
+    return NextResponse.json({ error: "invalid wallet" }, { status: 400 });
+  if (!validAssetId(b.assetId))
+    return NextResponse.json({ error: "invalid assetId" }, { status: 400 });
+  if (!validAssetSymbol(b.assetSymbol))
+    return NextResponse.json({ error: "invalid assetSymbol" }, { status: 400 });
   // Reference price: fetched by the SERVER from CoinGecko — client value ignored.
   const assetId = String(b.assetId ?? "");
   const { data: live, error: cgErr } = await cgFetch<Record<string, { usd: number }>>(
